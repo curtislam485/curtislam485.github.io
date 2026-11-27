@@ -1,0 +1,4 @@
+[submodule "flight-atlas"]
+	path = flight-atlas
+	url = https://github.com/curtislam485/flight-atlas-demo.git
+	branch = main
