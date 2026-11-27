@@ -203,7 +203,7 @@
     /* ── PROJECTS GRID ── */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 1px;
       border: 1px solid var(--border);
     }
@@ -222,6 +222,11 @@
       border-color: var(--accent);
       background: #141714;
     }
+
+    .project-link { color: inherit; text-decoration: none; }
+    .project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .project-cta { color: var(--accent); font-size: 12px; align-self: flex-start; }
+    .project-link:hover .project-cta { text-decoration: underline; }
 
     .project-tag {
       font-size: 10px;
@@ -406,6 +411,16 @@
     <h2 class="section-title">Selected Projects</h2>
 
     <div class="projects-grid">
+
+      <a class="project-card project-link" href="flight-atlas/">
+        <div class="project-tag">Software</div>
+        <h3 class="project-title">Flight Atlas</h3>
+        <p class="project-desc">
+          An interactive travel log that replays flight routes on a map. Explore the sample
+          itinerary or import your own CSV or Excel file to see where you’ve been.
+        </p>
+        <span class="project-cta">Open live viewer</span>
+      </a>
 
       <div class="project-card">
         <div class="project-tag">Analog · 2024</div>
