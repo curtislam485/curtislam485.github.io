@@ -2,3 +2,7 @@
 	path = flight-atlas
 	url = https://github.com/curtislam485/flight-atlas-demo.git
 	branch = main
+[submodule "pcb-viewer"]
+	path = pcb-viewer
+	url = https://github.com/curtislam485/pcb-viewer.git
+	branch = main
