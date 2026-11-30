@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131c23">
+  <meta name="description" content="Browse PCB designs and inspect your own Gerbers in 2D and 3D.">
+  <title>PCB Workbench · Curt</title>
+  <script src="../../assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/workbench.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="Curt’s portfolio home">Curt <small>Electrical engineering</small></a>
+      <button type="button" class="theme-toggle" aria-pressed="false" hidden>
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>Light mode</span>
+      </button>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#other-projects">Other Projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap detail-page">
+    <a class="text-link back-link" href="../../#other-projects">Back to other projects</a>
+    <header>
+      <div class="eyebrow">Side project</div>
+      <h1 class="detail-title">PCB Workbench</h1>
+      <p class="detail-brief">An interactive Gerber viewer for browsing bare circuit boards and their fabrication layers.</p>
+    </header>
+    <div class="detail-grid">
+      <figure class="detail-photo is-viewer">
+        <img src="../../assets/photos/pcb-workbench.jpg" width="876" height="476" fetchpriority="high" alt="The DC motor driver sample board with copper traces and drill holes in the 3D viewer">
+        <figcaption>DC motor driver sample board</figcaption>
+      </figure>
+      <div>
+        <section class="detail-section" aria-labelledby="board-title">
+          <h2 id="board-title">Inspect a board</h2>
+          <p>Switch between the top and bottom layers, rotate the bare board, or spread the layers apart in 3D.</p>
+          <ul class="readouts" aria-label="Viewer features">
+            <li><strong>2D / 3D</strong><span>Layer and board views</span></li>
+            <li><strong>Gerber / Excellon</strong><span>Fabrication and drill imports</span></li>
+          </ul>
+        </section>
+        <section class="detail-section" aria-labelledby="tools-title">
+          <h2 id="tools-title">Browse the gallery or open a file</h2>
+          <p>Choose a published board, or import a Gerber ZIP or a set of files. Your imported files stay in the browser tab.</p>
+          <a class="button" href="../../pcb-viewer/">Open PCB Workbench</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Curt · Champaign, Illinois</p>
+      <a href="https://github.com/curtislam485">GitHub profile</a>
+    </div>
+  </footer>
+</body>
+</html>
