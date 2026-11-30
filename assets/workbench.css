@@ -192,6 +192,8 @@ figcaption { color: var(--muted); padding: 5px 3px 0; font: 400 12px/1.5 var(--m
 .readouts strong { color: var(--accent); font: 600 clamp(15px,2vw,26px)/1.15 var(--mono); overflow-wrap: anywhere; }
 .readouts span { color: var(--muted); font-size: 13px; line-height: 1.3; }
 .detail-section .button { margin-top: 11px; }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 11px; }
+.detail-actions .button { margin-top: 0; }
 
 @media (max-width: 1000px) {
   .hero h1 { max-width: 14ch; }

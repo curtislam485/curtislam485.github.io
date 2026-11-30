@@ -1,6 +1,6 @@
 [submodule "flight-atlas"]
 	path = flight-atlas
-	url = https://github.com/curtislam485/flight-atlas-demo.git
+	url = https://github.com/curtislam485/flight-atlas.git
 	branch = main
 [submodule "pcb-viewer"]
 	path = pcb-viewer
