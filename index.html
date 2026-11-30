@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/workbench.css?v=4">
+  <link rel="stylesheet" href="assets/workbench.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,23 +29,14 @@
     </div>
   </header>
   <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">Hardware design &amp;&nbsp;testing</h1>
-        <p>I design and test analog, power, and mixed-signal hardware.</p>
-        <div class="hero-actions">
-          <a class="button" href="#about">About me</a>
-        </div>
-      </div>
-      <figure class="hero-photo">
-        <img src="assets/photos/workbench.webp" width="1248" height="832" fetchpriority="high" alt="An electronics workbench with an oscilloscope, probes, and a prototype circuit board">
-        <figcaption>Illustrative workbench photo</figcaption>
-      </figure>
-    </section>
+    <header class="gallery-intro">
+      <h1>Hardware design &amp;&nbsp;testing</h1>
+      <a class="text-link" href="#about">About me</a>
+    </header>
 
     <div id="projects" class="project-grid">
-      <a class="project" href="projects/project-1/">
-        <img class="project-image" src="assets/photos/diki-diki.webp" width="720" height="286" loading="lazy" alt="">
+      <a class="project project-featured" href="projects/project-1/">
+        <img class="project-image" src="assets/photos/diki-diki.webp?v=2" width="1280" height="640" fetchpriority="high" alt="">
         <div class="project-copy">
           <h2>DIKI-DIKI</h2>
           <p>Isolated DC–DC converter</p>
@@ -65,22 +56,22 @@
           <p>2D and 3D Gerber viewer</p>
         </div>
       </a>
-      <a class="project" href="projects/project-2/">
-        <span class="project-placeholder" aria-hidden="true"></span>
+      <a class="project project-pending" href="projects/project-2/">
+        <span class="project-placeholder" aria-hidden="true">Project 2</span>
         <div class="project-copy">
           <h2>Project 2</h2>
           <p>Work in progress</p>
         </div>
       </a>
-      <a class="project" href="projects/project-3/">
-        <span class="project-placeholder" aria-hidden="true"></span>
+      <a class="project project-pending" href="projects/project-3/">
+        <span class="project-placeholder" aria-hidden="true">Project 3</span>
         <div class="project-copy">
           <h2>Project 3</h2>
           <p>Work in progress</p>
         </div>
       </a>
-      <a class="project" href="projects/project-4/">
-        <span class="project-placeholder" aria-hidden="true"></span>
+      <a class="project project-pending" href="projects/project-4/">
+        <span class="project-placeholder" aria-hidden="true">Project 4</span>
         <div class="project-copy">
           <h2>Project 4</h2>
           <p>Work in progress</p>
@@ -90,16 +81,7 @@
 
     <section id="about" class="portfolio-section" aria-labelledby="about-title">
       <div class="section-head"><h2 id="about-title">About</h2></div>
-      <div class="about-layout">
-        <div>
-          <p>I’m studying electrical engineering at the University of Illinois Urbana-Champaign, with a focus on analog and mixed-signal design. I work from the physical constraints through simulation, prototype, and bench measurements.</p>
-          <p>I’m interested in internships and research in analog and power electronics.</p>
-        </div>
-        <ul class="skill-list" aria-label="Skills and tools">
-          <li>Analog circuit design</li><li>KiCad and Altium</li><li>SPICE</li><li>Power electronics</li>
-          <li>VHDL and FPGA</li><li>Oscilloscope, spectrum analyzer, and VNA</li><li>Python and MATLAB</li>
-        </ul>
-      </div>
+      <p class="gallery-about">I study electrical engineering at UIUC and build analog, power, and mixed-signal hardware.</p>
     </section>
   </main>
   <footer id="contact" class="site-footer">

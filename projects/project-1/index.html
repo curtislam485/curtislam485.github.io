@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/workbench.css?v=3">
-  <link rel="stylesheet" href="../../assets/ee-project.css">
+  <link rel="stylesheet" href="../../assets/ee-project.css?v=2">
   <script src="../../assets/ee-project.js" defer></script>
+  <script type="module" src="../../assets/assembly-viewer.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -55,15 +56,38 @@
       <section id="board" class="ee-viewer" aria-labelledby="board-title">
         <div class="ee-viewer-bar">
           <h2 id="board-title">PCB viewer</h2>
+          <div class="ee-viewer-modes" role="group" aria-label="PCB view" data-board-modes hidden>
+            <button type="button" data-board-mode="assembly" aria-pressed="true" aria-controls="assembly-view">Assembly</button>
+            <button type="button" data-board-mode="gerbers" aria-pressed="false" aria-controls="board-frame">Gerbers</button>
+          </div>
           <div class="ee-viewer-actions">
-            <a class="ee-open-viewer" href="../../pcb-viewer/?board=diki-diki" target="_blank" rel="noopener" aria-label="Open PCB viewer in a new tab">Open viewer ↗</a>
-            <button class="ee-dock" type="button" aria-pressed="false" aria-controls="board-frame" data-dock-toggle hidden>
+            <a class="ee-open-viewer" href="../../pcb-viewer/?board=diki-diki" target="_blank" rel="noopener" aria-label="Open Gerber viewer in a new tab">Open Gerbers ↗</a>
+            <button class="ee-dock" type="button" aria-pressed="false" aria-controls="board-views" data-dock-toggle hidden>
               <span class="switch-track" aria-hidden="true"></span>
               Dock viewer
             </button>
           </div>
         </div>
-        <iframe id="board-frame" src="../../pcb-viewer/?embed=1&amp;board=diki-diki" title="Interactive 2D and 3D PCB viewer"></iframe>
+        <div id="board-views">
+          <div class="assembly-stage" id="assembly-view" data-assembly="../../pcb-previews/diki-diki.mesh.gz">
+            <img class="assembly-poster" src="../../assets/photos/diki-diki.webp?v=2" alt="DIKI-DIKI PCB with its components installed" width="1280" height="640">
+            <canvas tabindex="0" role="img" aria-label="Interactive PCB assembly. Drag or use the arrow keys to rotate." hidden></canvas>
+            <div class="assembly-tools" data-assembly-tools hidden>
+              <div role="group" aria-label="Assembly orientation">
+                <button type="button" data-camera="iso" aria-pressed="true">Isometric</button>
+                <button type="button" data-camera="top" aria-pressed="false">Top</button>
+                <button type="button" data-camera="bottom" aria-pressed="false">Bottom</button>
+              </div>
+              <div role="group" aria-label="Assembly zoom">
+                <button type="button" data-camera="out" aria-label="Zoom out">−</button>
+                <button type="button" data-camera="fit">Fit</button>
+                <button type="button" data-camera="in" aria-label="Zoom in">+</button>
+              </div>
+            </div>
+            <p class="assembly-status" role="status" hidden></p>
+          </div>
+          <iframe id="board-frame" data-src="../../pcb-viewer/?embed=1&amp;board=diki-diki" title="Interactive Gerber layer viewer" hidden></iframe>
+        </div>
       </section>
 
       <div class="ee-project-details">

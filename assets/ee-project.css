@@ -56,7 +56,7 @@
   background: var(--panel);
 }
 
-.ee-viewer-bar, .ee-viewer-actions {
+.ee-viewer-bar, .ee-viewer-actions, .ee-viewer-modes {
   display: flex;
   align-items: center;
   gap: 4px 12px;
@@ -68,7 +68,7 @@
 .ee-open-viewer { color: var(--muted); font-size: 13px; }
 .ee-open-viewer:hover { color: var(--accent); }
 
-.ee-dock {
+.ee-dock, .ee-viewer-modes button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -82,11 +82,13 @@
   cursor: pointer;
 }
 
-.ee-dock[hidden] { display: none; }
-.ee-dock:hover, .ee-dock[aria-pressed="true"] { border-color: var(--accent); }
+.ee-viewer [hidden] { display: none; }
+.ee-dock:hover, .ee-dock[aria-pressed="true"], .ee-viewer-modes button:hover { border-color: var(--accent); }
 .ee-dock[aria-pressed="true"] .switch-track::before { transform: translateX(12px); }
+.ee-viewer-modes { gap: 4px; }
+.ee-viewer-modes button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 
-.ee-viewer iframe {
+.ee-viewer iframe, .assembly-stage {
   display: block;
   width: 100%;
   height: clamp(350px, 55dvh, 540px);
@@ -96,8 +98,38 @@
   background: #0d171d;
 }
 
+.assembly-stage {
+  position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(ellipse at center, #293b3b 0, transparent 70%),
+    radial-gradient(circle, #405158 1px, transparent 1.15px) 50% 50% / 24px 24px,
+    #111d24;
+}
+.assembly-stage canvas, .assembly-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.assembly-stage canvas { display: block; cursor: grab; touch-action: none; outline-offset: -3px; }
+.assembly-stage canvas:active { cursor: grabbing; }
+.assembly-stage canvas:focus-visible { outline: 2px solid #c0ea8d; }
+.assembly-poster { object-fit: contain; }
+.assembly-tools {
+  position: absolute; inset: 9px 9px auto; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px;
+  pointer-events: none;
+}
+.assembly-tools > div {
+  display: flex; gap: 3px; padding: 3px; pointer-events: auto;
+  border: 1px solid #354650; border-radius: 6px; background: #141e26;
+}
+.assembly-tools button {
+  min-height: 32px; min-width: 31px; padding: 4px 8px; border: 1px solid transparent; border-radius: 4px;
+  color: #edf4f4; background: transparent; font: 550 12px var(--copy); cursor: pointer;
+}
+.assembly-tools button[aria-pressed="true"], .assembly-tools button:hover { border-color: #40594b; background: #24362d; color: #c0ea8d; }
+.assembly-status {
+  position: absolute; inset: auto 8px 8px; width: fit-content; margin: 0; padding: 6px 9px; border-radius: 4px;
+  background: #111d24; color: #edf4f4; font: 500 12px var(--copy);
+}
+
 .ee-project-layout[data-docked] .ee-viewer { position: sticky; top: var(--dock-top); z-index: 2; }
-.ee-project-layout[data-docked] iframe { height: var(--dock-height); }
+.ee-project-layout[data-docked] :is(iframe, .assembly-stage) { height: var(--dock-height); }
 
 .ee-project-details { min-width: 0; max-width: 86ch; }
 .ee-project-section { padding-block: 20px 25px; border-top: 1px solid var(--rule); }
@@ -112,5 +144,9 @@
 }
 
 @media (max-width: 919px) {
-  .ee-project-layout[data-docked] .ee-project-section { scroll-margin-top: calc(var(--dock-height) + 65px); }
+  .ee-project-layout[data-docked] .ee-project-section { scroll-margin-top: calc(var(--dock-height) + 96px); }
+}
+
+@media (pointer: coarse) {
+  .assembly-tools button { min-height: 40px; }
 }
