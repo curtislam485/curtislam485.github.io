@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/workbench.css?v=3">
+  <link rel="stylesheet" href="assets/workbench.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,6 @@
       </button>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a href="#other-projects">Other Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -32,12 +31,10 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <div class="eyebrow">University of Illinois Urbana-Champaign</div>
-        <h1 id="hero-title">Hardware design &amp; bench testing.</h1>
-        <p>I design and prototype analog, power, and mixed-signal systems, from schematic to tested hardware.</p>
+        <h1 id="hero-title">Hardware design &amp;&nbsp;testing</h1>
+        <p>I design and test analog, power, and mixed-signal hardware.</p>
         <div class="hero-actions">
-          <a class="button" href="#projects">Explore projects</a>
-          <a class="text-link" href="#about">About me</a>
+          <a class="button" href="#about">About me</a>
         </div>
       </div>
       <figure class="hero-photo">
@@ -46,63 +43,50 @@
       </figure>
     </section>
 
-    <section id="projects" class="portfolio-section" aria-labelledby="projects-title">
-      <div class="section-head"><h2 id="projects-title">Selected Projects</h2></div>
-      <div class="project-grid">
-        <a class="project" href="projects/project-1/">
-          <span class="project-placeholder project-placeholder--populated" aria-hidden="true">12 V DC</span>
-          <div class="project-copy">
-            <h3>DIKI-DIKI</h3>
-            <p>ECE445 isolated DC–DC converter</p>
-          </div>
-        </a>
-        <a class="project" href="projects/project-2/">
-          <span class="project-placeholder" aria-hidden="true"></span>
-          <div class="project-copy">
-            <h3>Project 2</h3>
-            <p>Work in progress</p>
-          </div>
-        </a>
-        <a class="project" href="projects/project-3/">
-          <span class="project-placeholder" aria-hidden="true"></span>
-          <div class="project-copy">
-            <h3>Project 3</h3>
-            <p>Work in progress</p>
-          </div>
-        </a>
-        <a class="project" href="projects/project-4/">
-          <span class="project-placeholder" aria-hidden="true"></span>
-          <div class="project-copy">
-            <h3>Project 4</h3>
-            <p>Work in progress</p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section id="other-projects" class="portfolio-section" aria-labelledby="other-title">
-      <div class="section-head"><h2 id="other-title">Other Projects</h2></div>
-      <div class="side-projects">
-        <a class="project" href="projects/flight-atlas/">
-          <img class="project-image" src="assets/photos/flight-atlas.webp" width="678" height="327" loading="lazy" alt="">
-          <div class="project-copy">
-            <div class="eyebrow">Side project</div>
-            <h3>Flight Atlas</h3>
-            <p>A vibe-coded travel log that replays flights on a map and imports CSV or Excel files.</p>
-          </div>
-        </a>
-        <a class="text-link" href="flight-atlas/">Open live viewer</a>
-        <a class="project" href="projects/pcb-workbench/">
-          <img class="project-image" src="assets/photos/pcb-workbench.jpg" width="876" height="476" loading="lazy" alt="">
-          <div class="project-copy">
-            <div class="eyebrow">Side project</div>
-            <h3>PCB Workbench</h3>
-            <p>Browse circuit boards in 2D and 3D, or open your own Gerber exports in the browser.</p>
-          </div>
-        </a>
-        <a class="text-link" href="pcb-viewer/">Open PCB Workbench</a>
-      </div>
-    </section>
+    <div id="projects" class="project-grid">
+      <a class="project" href="projects/project-1/">
+        <img class="project-image" src="assets/photos/diki-diki.webp" width="720" height="286" loading="lazy" alt="">
+        <div class="project-copy">
+          <h2>DIKI-DIKI</h2>
+          <p>Isolated DC–DC converter</p>
+        </div>
+      </a>
+      <a id="other-projects" class="project" href="projects/flight-atlas/">
+        <img class="project-image" src="assets/photos/flight-atlas.webp" width="678" height="327" loading="lazy" alt="">
+        <div class="project-copy">
+          <h2>Flight Atlas</h2>
+          <p>Interactive flight log and map</p>
+        </div>
+      </a>
+      <a class="project" href="projects/pcb-workbench/">
+        <img class="project-image" src="assets/photos/pcb-workbench.jpg" width="876" height="476" loading="lazy" alt="">
+        <div class="project-copy">
+          <h2>PCB Workbench</h2>
+          <p>2D and 3D Gerber viewer</p>
+        </div>
+      </a>
+      <a class="project" href="projects/project-2/">
+        <span class="project-placeholder" aria-hidden="true"></span>
+        <div class="project-copy">
+          <h2>Project 2</h2>
+          <p>Work in progress</p>
+        </div>
+      </a>
+      <a class="project" href="projects/project-3/">
+        <span class="project-placeholder" aria-hidden="true"></span>
+        <div class="project-copy">
+          <h2>Project 3</h2>
+          <p>Work in progress</p>
+        </div>
+      </a>
+      <a class="project" href="projects/project-4/">
+        <span class="project-placeholder" aria-hidden="true"></span>
+        <div class="project-copy">
+          <h2>Project 4</h2>
+          <p>Work in progress</p>
+        </div>
+      </a>
+    </div>
 
     <section id="about" class="portfolio-section" aria-labelledby="about-title">
       <div class="section-head"><h2 id="about-title">About</h2></div>

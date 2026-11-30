@@ -25,7 +25,6 @@
       </button>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../#projects">Projects</a>
-        <a href="../../#other-projects">Other Projects</a>
         <a href="../../#about">About</a>
         <a href="../../#contact">Contact</a>
       </nav>
@@ -35,14 +34,13 @@
     <a class="text-link back-link" href="../../#projects">← Back to projects</a>
     <header class="ee-project-intro">
       <div>
-        <p class="eyebrow">Project 1 · ECE445</p>
         <h1 class="detail-title">DIKI-DIKI</h1>
-        <p class="detail-brief">An isolated DC–DC converter for supplying a 12 V auxiliary rail from a variable DC input.</p>
+        <p class="detail-brief">An isolated DC–DC converter for auxiliary power.</p>
       </div>
       <dl class="ee-targets" aria-label="Design targets">
         <div><dt>DC input</dt><dd>20–60 V</dd></div>
-        <div><dt>Output target</dt><dd>12 V</dd></div>
-        <div><dt>Power target</dt><dd>125 W</dd></div>
+        <div><dt>Output target</dt><dd>12–24 V</dd></div>
+        <div><dt>Power target</dt><dd>250 W</dd></div>
       </dl>
     </header>
 
@@ -71,37 +69,14 @@
       <div class="ee-project-details">
         <section id="design" class="ee-project-section" aria-labelledby="design-title">
           <h2 id="design-title">Design</h2>
-          <p>The converter was designed to maintain an isolated 12 V rail while the input changes. The design targets 125 W continuous output and uses CAN for telemetry and fault reporting.</p>
-          <div class="ee-design-grid">
-            <div>
-              <h3>Power stage</h3>
-              <p>A PWM half bridge drives an isolation transformer with a center-tapped secondary. Diode rectification and an LC filter produce the DC output.</p>
-            </div>
-            <div>
-              <h3>Sensing and control</h3>
-              <p>The Rev 1 STM32 firmware uses a voltage PI loop in closed-loop mode. A hardware comparator limits individual current pulses.</p>
-            </div>
-          </div>
         </section>
 
         <section id="validation" class="ee-project-section" aria-labelledby="validation-title">
           <h2 id="validation-title">Bring-up / Validation</h2>
-          <p>The first recorded check covered firmware programming and the board’s startup state.</p>
-          <dl class="ee-checks">
-            <div>
-              <dt>Firmware flash and boot</dt>
-              <dd><span class="ee-check-status" data-recorded>Recorded · Nov 2, 2026</span><p>UART reported the gates disabled, no faults, and a configured 12 V setpoint.</p></dd>
-            </div>
-            <div>
-              <dt>Powered regulation and load tests</dt>
-              <dd><span class="ee-check-status">Results pending</span><p>This section will hold switching waveforms, output regulation measurements, and load-test results.</p></dd>
-            </div>
-          </dl>
         </section>
 
         <section id="conclusion" class="ee-project-section" aria-labelledby="conclusion-title">
           <h2 id="conclusion-title">Conclusion</h2>
-          <p>The boot log documents a baseline for Rev 1. The retrospective will use the powered test results to assess the original targets and identify changes for the next revision.</p>
         </section>
       </div>
     </div>
