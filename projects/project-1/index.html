@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131c23">
-  <meta name="description" content="Project 1 is a work in progress.">
-  <title>Project 1 · Curt</title>
+  <meta name="description" content="DIKI-DIKI, an ECE445 isolated DC–DC converter. Explore the PCB viewer, design, and bring-up notes.">
+  <title>DIKI-DIKI · Curt</title>
   <script src="../../assets/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/workbench.css?v=3">
+  <link rel="stylesheet" href="../../assets/ee-project.css">
+  <script src="../../assets/ee-project.js" defer></script>
 </head>
-<body class="project-wip">
+<body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -29,10 +31,80 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap detail-page">
-    <a class="text-link back-link" href="../../#projects">Back to projects</a>
-    <h1 class="detail-title">Project 1</h1>
-    <p class="detail-brief">Work in progress</p>
+  <main id="main" class="wrap detail-page ee-project">
+    <a class="text-link back-link" href="../../#projects">← Back to projects</a>
+    <header class="ee-project-intro">
+      <div>
+        <p class="eyebrow">Project 1 · ECE445</p>
+        <h1 class="detail-title">DIKI-DIKI</h1>
+        <p class="detail-brief">An isolated DC–DC converter for supplying a 12 V auxiliary rail from a variable DC input.</p>
+      </div>
+      <dl class="ee-targets" aria-label="Design targets">
+        <div><dt>DC input</dt><dd>20–60 V</dd></div>
+        <div><dt>Output target</dt><dd>12 V</dd></div>
+        <div><dt>Power target</dt><dd>125 W</dd></div>
+      </dl>
+    </header>
+
+    <nav class="ee-project-nav" aria-label="On this page">
+      <a href="#board">PCB viewer</a>
+      <a href="#design">Design</a>
+      <a href="#validation">Bring-up / Validation</a>
+      <a href="#conclusion">Conclusion</a>
+    </nav>
+
+    <div class="ee-project-layout" data-project-layout>
+      <section id="board" class="ee-viewer" aria-labelledby="board-title">
+        <div class="ee-viewer-bar">
+          <h2 id="board-title">PCB viewer</h2>
+          <div class="ee-viewer-actions">
+            <a class="ee-open-viewer" href="../../pcb-viewer/?board=diki-diki" target="_blank" rel="noopener" aria-label="Open PCB viewer in a new tab">Open viewer ↗</a>
+            <button class="ee-dock" type="button" aria-pressed="false" aria-controls="board-frame" data-dock-toggle hidden>
+              <span class="switch-track" aria-hidden="true"></span>
+              Dock viewer
+            </button>
+          </div>
+        </div>
+        <iframe id="board-frame" src="../../pcb-viewer/?embed=1&amp;board=diki-diki" title="Interactive 2D and 3D PCB viewer"></iframe>
+      </section>
+
+      <div class="ee-project-details">
+        <section id="design" class="ee-project-section" aria-labelledby="design-title">
+          <h2 id="design-title">Design</h2>
+          <p>The converter was designed to maintain an isolated 12 V rail while the input changes. The design targets 125 W continuous output and uses CAN for telemetry and fault reporting.</p>
+          <div class="ee-design-grid">
+            <div>
+              <h3>Power stage</h3>
+              <p>A PWM half bridge drives an isolation transformer with a center-tapped secondary. Diode rectification and an LC filter produce the DC output.</p>
+            </div>
+            <div>
+              <h3>Sensing and control</h3>
+              <p>The Rev 1 STM32 firmware uses a voltage PI loop in closed-loop mode. A hardware comparator limits individual current pulses.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="validation" class="ee-project-section" aria-labelledby="validation-title">
+          <h2 id="validation-title">Bring-up / Validation</h2>
+          <p>The first recorded check covered firmware programming and the board’s startup state.</p>
+          <dl class="ee-checks">
+            <div>
+              <dt>Firmware flash and boot</dt>
+              <dd><span class="ee-check-status" data-recorded>Recorded · Nov 2, 2026</span><p>UART reported the gates disabled, no faults, and a configured 12 V setpoint.</p></dd>
+            </div>
+            <div>
+              <dt>Powered regulation and load tests</dt>
+              <dd><span class="ee-check-status">Results pending</span><p>This section will hold switching waveforms, output regulation measurements, and load-test results.</p></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="conclusion" class="ee-project-section" aria-labelledby="conclusion-title">
+          <h2 id="conclusion-title">Conclusion</h2>
+          <p>The boot log documents a baseline for Rev 1. The retrospective will use the powered test results to assess the original targets and identify changes for the next revision.</p>
+        </section>
+      </div>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

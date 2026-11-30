@@ -139,6 +139,8 @@ figcaption { color: var(--muted); padding: 5px 3px 0; font: 400 12px/1.5 var(--m
 .project-placeholder::after {
   content: ''; width: min(48%,100px); aspect-ratio: 16 / 9; border: 1px dashed var(--rule);
 }
+.project-placeholder--populated { color: var(--accent); font: 600 clamp(15px, 2.1vw, 29px)/1 var(--mono); }
+.project-placeholder--populated::after { content: none; }
 .project-copy { padding: 10px 14px; }
 .project-copy .eyebrow { font-size: 12px; }
 .project-copy h3 { margin-top: 4px; font-weight: 645; font-size: clamp(18px,2.08vw,28px); line-height: 1.13; letter-spacing: -.048em; }
