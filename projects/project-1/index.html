@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../../assets/workbench.css?v=3">
   <link rel="stylesheet" href="../../assets/ee-project.css?v=2">
   <script src="../../assets/ee-project.js" defer></script>
-  <script type="module" src="../../assets/assembly-viewer.js"></script>
+  <script type="module" src="../../assets/assembly-viewer.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -71,7 +71,7 @@
         <div id="board-views">
           <div class="assembly-stage" id="assembly-view" data-assembly="../../pcb-previews/diki-diki.mesh.gz">
             <img class="assembly-poster" src="../../assets/photos/diki-diki.webp?v=2" alt="DIKI-DIKI PCB with its components installed" width="1280" height="640">
-            <canvas tabindex="0" role="img" aria-label="Interactive PCB assembly. Drag or use the arrow keys to rotate." hidden></canvas>
+            <canvas tabindex="0" role="img" aria-label="Interactive PCB assembly. Drag or use the arrow keys to rotate. Scroll to zoom." hidden></canvas>
             <div class="assembly-tools" data-assembly-tools hidden>
               <div role="group" aria-label="Assembly orientation">
                 <button type="button" data-camera="iso" aria-pressed="true">Isometric</button>
@@ -86,7 +86,7 @@
             </div>
             <p class="assembly-status" role="status" hidden></p>
           </div>
-          <iframe id="board-frame" data-src="../../pcb-viewer/?embed=1&amp;board=diki-diki" title="Interactive Gerber layer viewer" hidden></iframe>
+          <iframe id="board-frame" data-src="../../pcb-viewer/?embed=1&amp;board=diki-diki&amp;v=2" title="Interactive Gerber layer viewer" hidden></iframe>
         </div>
       </section>
 

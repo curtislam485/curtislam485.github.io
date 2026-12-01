@@ -160,6 +160,13 @@ function renderAssembly(stage, mesh) {
     redraw();
   }
 
+  stage.addEventListener("wheel", event => {
+    const multiplier = event.deltaMode === 1 ? 15 : event.deltaMode === 2 ? 120 : 1;
+    if (canvas.hidden || !event.deltaY) return;
+    event.preventDefault();
+    zoomBy(Math.exp(-event.deltaY * multiplier * .0018));
+  }, { passive: false });
+
   tools.addEventListener("click", event => {
     const command = event.target.closest("[data-camera]")?.dataset.camera;
     if (!command) return;
