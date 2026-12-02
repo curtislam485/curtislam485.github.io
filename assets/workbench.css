@@ -99,7 +99,7 @@ img { display: block; width: 100%; height: auto; }
 .text-link:hover { text-decoration-thickness: 2px; }
 
 .gallery-intro {
-  display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between;
+  display: flex; align-items: end; flex-wrap: wrap; justify-content: space-between;
   gap: 12px 24px; padding-block: clamp(30px, 6vw, 96px) clamp(24px, 3.5vw, 48px);
 }
 .gallery-intro h1, .detail-title {
@@ -107,6 +107,7 @@ img { display: block; width: 100%; height: auto; }
   line-height: .97; letter-spacing: -.076em; overflow-wrap: anywhere;
 }
 .gallery-intro h1 { max-width: none; margin: 0; font-size: clamp(35px, 5.5vw, 78px); }
+.gallery-intro p { margin-top: 10px; color: var(--muted); font-size: clamp(16px, 1.8vw, 23px); }
 .gallery-intro .text-link { font-size: 14px; }
 figcaption { color: var(--muted); padding: 5px 3px 0; font: 400 12px/1.5 var(--mono); }
 
