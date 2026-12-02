@@ -68,16 +68,28 @@ img { display: block; width: 100%; height: auto; }
 .site-nav a[href]:hover { color: var(--accent); text-decoration: underline; }
 .header-actions { display: flex; justify-self: end; align-items: center; gap: clamp(4px, 1vw, 12px); }
 .profile-icon {
-  display: grid; place-items: center; width: 36px; height: 40px; border-radius: 5px; color: var(--text);
+  display: grid; place-items: center; width: 36px; height: 40px;
+  padding: 0; border: 0; border-radius: 5px; color: var(--text); background: transparent;
 }
 .profile-icon::before {
   content: ''; width: 21px; height: 21px; background: currentColor;
   mask: var(--profile-icon) center / contain no-repeat;
 }
 .linkedin-link { --profile-icon: url('icons/linkedin.svg'); }
-.email-link { --profile-icon: url('icons/email.svg'); }
-.profile-icon[href]:hover { color: var(--accent); background: var(--panel); }
-.site-header [aria-disabled="true"] { opacity: .58; cursor: default; }
+.email-copy { --profile-icon: url('icons/email.svg'); }
+.email-copy:enabled { cursor: pointer; }
+.profile-icon:is([href], :enabled):hover { color: var(--accent); background: var(--panel); }
+.site-header :is([aria-disabled="true"], :disabled) { opacity: .58; cursor: default; }
+.email-action { position: relative; }
+.email-feedback {
+  position: absolute; z-index: 2; inset-block-start: calc(100% + 6px); inset-inline-end: 0;
+  width: max-content; max-width: min(230px, calc(100vw - 85px)); overflow-wrap: anywhere;
+}
+.email-feedback:not(:empty) {
+  padding: 6px 9px; border: 1px solid var(--rule); border-radius: 5px;
+  box-shadow: 0 3px 12px #0002; color: var(--text); background: var(--panel);
+  font-size: 13px; line-height: 1.4;
+}
 .theme-toggle {
   display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
   border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--text);

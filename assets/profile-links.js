@@ -9,13 +9,32 @@
     link.removeAttribute('title');
   }
 
+  function enableEmailCopy(email) {
+    const button = document.querySelector('[data-copy-email]');
+    if (!button) return;
+    const feedback = button.nextElementSibling;
+    let timeout;
+
+    button.addEventListener('click', async () => {
+      clearTimeout(timeout);
+      feedback.textContent = '';
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = 'Email copied';
+        timeout = setTimeout(() => { feedback.textContent = ''; }, 2400);
+      } catch {
+        feedback.textContent = `Select and copy ${email}`;
+      }
+    });
+    button.disabled = false;
+  }
+
   fetch(manifest, { cache: 'no-cache' }).then(async response => {
     if (!response.ok) return;
     const { resume, linkedin, email } = await response.json();
     if (resume === 'resume.pdf') enableLink('resume', new URL(resume, manifest).href);
     if (typeof email === 'string' && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$/.test(email)) {
-      const [local, domain] = email.split('@');
-      enableLink('email', `mailto:${encodeURIComponent(local)}@${domain}`);
+      enableEmailCopy(email);
     }
     if (typeof linkedin === 'string') {
       const url = new URL(linkedin);
