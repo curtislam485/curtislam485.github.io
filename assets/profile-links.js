@@ -1,12 +1,13 @@
 (() => {
   const manifest = new URL('../profile/links.json', document.currentScript.src);
 
-  function enableLink(name, destination) {
+  function enableLink(name, destination, title) {
     const link = document.querySelector(`[data-profile-link="${name}"]`);
     if (!link) return;
     link.href = destination;
     link.removeAttribute('aria-disabled');
-    link.removeAttribute('title');
+    if (title) link.title = title;
+    else link.removeAttribute('title');
   }
 
   function enableEmailCopy(email) {
@@ -40,7 +41,7 @@
       const url = new URL(linkedin);
       if (url.protocol === 'https:' && (url.hostname === 'linkedin.com' || url.hostname.endsWith('.linkedin.com')) &&
           url.pathname.startsWith('/in/')) {
-        enableLink('linkedin', url.href);
+        enableLink('linkedin', url.href, 'Open LinkedIn profile');
       }
     }
   }).catch(() => {
