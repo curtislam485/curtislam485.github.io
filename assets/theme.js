@@ -17,6 +17,7 @@
     root.dataset.theme = light ? 'light' : 'dark';
     addressBar?.setAttribute('content', light ? '#f5f8f4' : '#131c23');
     toggle?.setAttribute('aria-pressed', String(light));
+    toggle?.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
   }
 
   setTheme(savedTheme());
