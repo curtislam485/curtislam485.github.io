@@ -67,14 +67,16 @@ img { display: block; width: 100%; height: auto; }
 }
 .site-nav a[href]:hover { color: var(--accent); text-decoration: underline; }
 .header-actions { display: flex; justify-self: end; align-items: center; gap: clamp(4px, 1vw, 12px); }
-.linkedin-link {
+.profile-icon {
   display: grid; place-items: center; width: 36px; height: 40px; border-radius: 5px; color: var(--text);
 }
-.linkedin-link::before {
+.profile-icon::before {
   content: ''; width: 21px; height: 21px; background: currentColor;
-  mask: url('icons/linkedin.svg') center / contain no-repeat;
+  mask: var(--profile-icon) center / contain no-repeat;
 }
-.linkedin-link[href]:hover { color: var(--accent); background: var(--panel); }
+.linkedin-link { --profile-icon: url('icons/linkedin.svg'); }
+.email-link { --profile-icon: url('icons/email.svg'); }
+.profile-icon[href]:hover { color: var(--accent); background: var(--panel); }
 .site-header [aria-disabled="true"] { opacity: .58; cursor: default; }
 .theme-toggle {
   display: grid; place-items: center; width: 34px; height: 34px; padding: 0;

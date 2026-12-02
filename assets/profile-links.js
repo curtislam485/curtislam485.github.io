@@ -11,8 +11,12 @@
 
   fetch(manifest, { cache: 'no-cache' }).then(async response => {
     if (!response.ok) return;
-    const { resume, linkedin } = await response.json();
+    const { resume, linkedin, email } = await response.json();
     if (resume === 'resume.pdf') enableLink('resume', new URL(resume, manifest).href);
+    if (typeof email === 'string' && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$/.test(email)) {
+      const [local, domain] = email.split('@');
+      enableLink('email', `mailto:${encodeURIComponent(local)}@${domain}`);
+    }
     if (typeof linkedin === 'string') {
       const url = new URL(linkedin);
       if (url.protocol === 'https:' && (url.hostname === 'linkedin.com' || url.hostname.endsWith('.linkedin.com')) &&
