@@ -14,17 +14,19 @@
     const button = document.querySelector('[data-copy-email]');
     if (!button) return;
     const feedback = button.nextElementSibling;
-    let timeout;
+    let timeout, latestAttempt = 0;
 
     button.addEventListener('click', async () => {
+      const attempt = ++latestAttempt;
       clearTimeout(timeout);
       feedback.textContent = '';
       try {
         await navigator.clipboard.writeText(email);
+        if (attempt !== latestAttempt) return;
         feedback.textContent = 'Email copied';
         timeout = setTimeout(() => { feedback.textContent = ''; }, 2400);
       } catch {
-        feedback.textContent = `Select and copy ${email}`;
+        if (attempt === latestAttempt) feedback.textContent = `Select and copy ${email}`;
       }
     });
     button.disabled = false;

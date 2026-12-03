@@ -92,6 +92,15 @@ function projectedExtent(corners, axis) {
   return Math.max(...values) - Math.min(...values);
 }
 
+function showAssemblyFallback(stage) {
+  stage.querySelector("canvas").hidden = true;
+  stage.querySelector("[data-assembly-tools]").hidden = true;
+  stage.querySelector(".assembly-poster").hidden = false;
+  const status = stage.querySelector(".assembly-status");
+  status.textContent = "3D assembly unavailable. You can still open Gerbers.";
+  status.hidden = false;
+}
+
 function renderAssembly(stage, mesh) {
   const canvas = stage.querySelector("canvas");
   const tools = stage.querySelector("[data-assembly-tools]");
@@ -161,8 +170,8 @@ function renderAssembly(stage, mesh) {
   }
 
   stage.addEventListener("wheel", event => {
+    if (canvas.hidden || !event.deltaY || event.ctrlKey || event.metaKey) return;
     const multiplier = event.deltaMode === 1 ? 15 : event.deltaMode === 2 ? 120 : 1;
-    if (canvas.hidden || !event.deltaY) return;
     event.preventDefault();
     zoomBy(Math.exp(-event.deltaY * multiplier * .0018));
   }, { passive: false });
@@ -216,11 +225,7 @@ function renderAssembly(stage, mesh) {
   resize.observe(stage);
   canvas.addEventListener("webglcontextlost", () => {
     resize.disconnect();
-    canvas.hidden = tools.hidden = true;
-    stage.querySelector(".assembly-poster").hidden = false;
-    const status = stage.querySelector(".assembly-status");
-    status.textContent = "Interactive assembly unavailable.";
-    status.hidden = false;
+    showAssemblyFallback(stage);
   });
   canvas.hidden = tools.hidden = false;
   draw();
@@ -251,6 +256,6 @@ if (assembly && modes && gerbers) {
     renderAssembly(assembly, await readMesh(assembly.dataset.assembly));
     poster.hidden = status.hidden = true;
   } catch {
-    status.textContent = "Interactive assembly unavailable.";
+    showAssemblyFallback(assembly);
   }
 }
