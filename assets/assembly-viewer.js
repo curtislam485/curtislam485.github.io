@@ -97,7 +97,7 @@ function showAssemblyFallback(stage) {
   stage.querySelector("[data-assembly-tools]").hidden = true;
   stage.querySelector(".assembly-poster").hidden = false;
   const status = stage.querySelector(".assembly-status");
-  status.textContent = "3D assembly unavailable. You can still open Gerbers.";
+  status.textContent = "3D assembly unavailable. You can still open Workbench.";
   status.hidden = false;
 }
 
@@ -233,9 +233,9 @@ function renderAssembly(stage, mesh) {
 
 const assembly = document.querySelector("[data-assembly]");
 const modes = document.querySelector("[data-board-modes]");
-const gerbers = document.querySelector("#board-frame");
+const workbench = document.querySelector("#board-frame");
 
-if (assembly && modes && gerbers) {
+if (assembly && modes && workbench) {
   const status = assembly.querySelector(".assembly-status");
   const poster = assembly.querySelector(".assembly-poster");
   modes.hidden = false;
@@ -244,8 +244,7 @@ if (assembly && modes && gerbers) {
     if (!mode) return;
     const showAssembly = mode === "assembly";
     assembly.hidden = !showAssembly;
-    gerbers.hidden = showAssembly;
-    if (!showAssembly && !gerbers.hasAttribute("src")) gerbers.src = gerbers.dataset.src;
+    workbench.hidden = showAssembly;
     for (const button of modes.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button.dataset.boardMode === mode));
     }
