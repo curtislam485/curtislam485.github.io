@@ -1,3 +1,8 @@
+.ee-project {
+  max-width: 1720px;
+  padding-inline: clamp(12px, 2.5vw, 36px);
+}
+
 .ee-project-intro {
   display: flex;
   flex-wrap: wrap;
@@ -91,7 +96,7 @@
 .ee-viewer iframe, .assembly-stage {
   display: block;
   width: 100%;
-  height: clamp(350px, 55dvh, 540px);
+  height: clamp(480px, 82dvh, 1000px);
   border: 0;
   border-radius: 5px;
   color-scheme: dark;
