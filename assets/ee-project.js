@@ -15,13 +15,44 @@ const modePicker = document.querySelector("[data-board-modes]");
 
 if (assembly && workbench && modePicker) {
   const buttons = [...modePicker.querySelectorAll("[data-board-mode]")];
+  const modeStatus = document.querySelector("[data-view-status]");
+  let pendingButton;
+
+  function setModeStatus(message = "") {
+    modeStatus.textContent = message;
+    modeStatus.hidden = !message;
+  }
+
+  function selectMode(button) {
+    const mode = button.dataset.boardMode;
+    const showAssembly = mode === "assembly";
+    const viewer = workbench.contentWindow.pcbWorkbench;
+    pendingButton = undefined;
+    if (!showAssembly && !viewer) {
+      pendingButton = button;
+      setModeStatus(`Loading ${button.textContent}…`);
+      return;
+    }
+    if (!showAssembly && !viewer.showMode(mode)) {
+      setModeStatus(`${button.textContent} is unavailable.`);
+      return;
+    }
+    assembly.hidden = !showAssembly;
+    workbench.hidden = showAssembly;
+    setModeStatus();
+    for (const candidate of buttons) {
+      candidate.setAttribute("aria-pressed", String(candidate === button));
+    }
+  }
 
   function updateAvailableModes() {
-    const modes = workbench.contentWindow.pcbWorkbench?.availableModes ?? [];
+    const viewer = workbench.contentWindow.pcbWorkbench;
+    if (!viewer) return;
     for (const button of buttons) {
       const mode = button.dataset.boardMode;
-      button.hidden = mode !== "assembly" && !modes.includes(mode);
+      button.hidden = mode !== "assembly" && !viewer.availableModes.includes(mode);
     }
+    if (pendingButton) selectMode(pendingButton);
   }
 
   window.addEventListener("message", event => {
@@ -33,14 +64,7 @@ if (assembly && workbench && modePicker) {
   updateAvailableModes();
 
   modePicker.addEventListener("click", event => {
-    const mode = event.target.closest("[data-board-mode]")?.dataset.boardMode;
-    if (!mode) return;
-    const showAssembly = mode === "assembly";
-    if (!showAssembly && !workbench.contentWindow.pcbWorkbench?.showMode(mode)) return;
-    assembly.hidden = !showAssembly;
-    workbench.hidden = showAssembly;
-    for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.boardMode === mode));
-    }
+    const button = event.target.closest("[data-board-mode]");
+    if (button) selectMode(button);
   });
 }

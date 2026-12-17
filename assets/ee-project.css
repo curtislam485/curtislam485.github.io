@@ -100,6 +100,7 @@
 .ee-viewer-modes button { flex-shrink: 0; white-space: nowrap; }
 .ee-viewer-modes button:focus-visible { outline-offset: -3px; }
 .ee-viewer-modes button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.ee-view-status { margin: 0 4px 6px; color: var(--muted); font-size: 13px; }
 
 .ee-viewer iframe, .assembly-stage {
   display: block;
