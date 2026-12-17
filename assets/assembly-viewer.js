@@ -232,23 +232,10 @@ function renderAssembly(stage, mesh) {
 }
 
 const assembly = document.querySelector("[data-assembly]");
-const modes = document.querySelector("[data-board-modes]");
-const workbench = document.querySelector("#board-frame");
 
-if (assembly && modes && workbench) {
+if (assembly) {
   const status = assembly.querySelector(".assembly-status");
   const poster = assembly.querySelector(".assembly-poster");
-  modes.hidden = false;
-  modes.addEventListener("click", event => {
-    const mode = event.target.closest("[data-board-mode]")?.dataset.boardMode;
-    if (!mode) return;
-    const showAssembly = mode === "assembly";
-    assembly.hidden = !showAssembly;
-    workbench.hidden = showAssembly;
-    for (const button of modes.querySelectorAll("button")) {
-      button.setAttribute("aria-pressed", String(button.dataset.boardMode === mode));
-    }
-  });
   status.textContent = "Loading assembly…";
   status.hidden = false;
   try {

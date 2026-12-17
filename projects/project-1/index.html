@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/workbench.css?v=10">
-  <link rel="stylesheet" href="../../assets/ee-project.css?v=3">
-  <script src="../../assets/ee-project.js?v=2" defer></script>
-  <script type="module" src="../../assets/assembly-viewer.js?v=4"></script>
+  <link rel="stylesheet" href="../../assets/ee-project.css?v=4">
+  <script src="../../assets/ee-project.js?v=3" defer></script>
+  <script type="module" src="../../assets/assembly-viewer.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,9 +61,11 @@
       <section id="board" class="ee-viewer" aria-labelledby="board-title">
         <div class="ee-viewer-bar">
           <h2 id="board-title">PCB viewer</h2>
-          <div class="ee-viewer-modes" role="group" aria-label="PCB view" data-board-modes hidden>
-            <button type="button" data-board-mode="workbench" aria-pressed="false" aria-controls="board-frame">Workbench</button>
+          <div class="ee-viewer-modes" role="group" aria-label="PCB view" data-board-modes>
             <button type="button" data-board-mode="assembly" aria-pressed="true" aria-controls="assembly-view">Assembly</button>
+            <button type="button" data-board-mode="schematic" aria-pressed="false" aria-controls="board-frame" hidden>Schematic</button>
+            <button type="button" data-board-mode="2d" aria-pressed="false" aria-controls="board-frame" hidden>2D Layers</button>
+            <button type="button" data-board-mode="3d" aria-pressed="false" aria-controls="board-frame" hidden>3D Board</button>
           </div>
           <div class="ee-viewer-actions">
             <a class="ee-open-viewer" href="../../pcb-viewer/?board=diki-diki&amp;v=4" target="_blank" rel="noopener" aria-label="Open PCB Workbench in a new tab">Open Workbench ↗</a>
@@ -91,7 +93,7 @@
             </div>
             <p class="assembly-status" role="status" hidden></p>
           </div>
-          <iframe id="board-frame" src="../../pcb-viewer/?embed=1&amp;board=diki-diki&amp;v=4" title="DIKI-DIKI schematic, layers and 3D board" hidden></iframe>
+          <iframe id="board-frame" src="../../pcb-viewer/?embed=1&amp;controls=parent&amp;board=diki-diki&amp;v=5" title="DIKI-DIKI schematic, layers and 3D board" hidden></iframe>
         </div>
       </section>
 

@@ -90,7 +90,15 @@
 .ee-viewer [hidden] { display: none; }
 .ee-dock:hover, .ee-dock[aria-pressed="true"], .ee-viewer-modes button:hover { border-color: var(--accent); }
 .ee-dock[aria-pressed="true"] .switch-track::before { transform: translateX(12px); }
-.ee-viewer-modes { gap: 4px; }
+.ee-viewer-modes {
+  gap: 4px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: 2px;
+}
+.ee-viewer-modes button { flex-shrink: 0; white-space: nowrap; }
+.ee-viewer-modes button:focus-visible { outline-offset: -3px; }
 .ee-viewer-modes button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 
 .ee-viewer iframe, .assembly-stage {
